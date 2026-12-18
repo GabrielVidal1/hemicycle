@@ -43,10 +43,10 @@ source pointing back to the exact intervention (speaker, séance, official
 # 1. fetch + parse + link transcripts (downloads ~100 MB; emits indexes + .cache transcripts)
 yarn fetch
 
-# 2. summarize with the local LLM (LM Studio on the EVOX2 box, see implement-ai skill)
-LMSTUDIO_API_KEY=… yarn summarize                  # the default slice of laws
-LMSTUDIO_API_KEY=… yarn summarize DLR5L17N52977    # specific dossiers
-LMSTUDIO_API_KEY=… yarn summarize --top 10         # the N most recent laws with debate
+# 2. summarize with the local LLM (the brain's `llm` on the EVOX2 box, see the implement-ai skill)
+BRAIN_API_KEY=… yarn summarize                  # the default slice of laws
+BRAIN_API_KEY=… yarn summarize DLR5L17N52977    # specific dossiers
+BRAIN_API_KEY=… yarn summarize --top 10         # the N most recent laws with debate
 #                                  --force          # re-summarize existing
 ```
 

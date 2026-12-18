@@ -51,10 +51,10 @@ official `europarl.europa.eu` verbatim URL) it was drawn from.
 # 1. fetch + parse + link the verbatim reports (emits indexes + .cache transcripts)
 yarn fetch
 
-# 2. summarize with the local LLM (LM Studio on the EVOX2 box, see implement-ai skill)
-LMSTUDIO_API_KEY=… yarn summarize                  # the default slice (most-debated)
-LMSTUDIO_API_KEY=… yarn summarize "2023/0079(COD)" # specific procedures
-LMSTUDIO_API_KEY=… yarn summarize --top 10         # the N most-debated procedures
+# 2. summarize with the local LLM (the brain's `llm` on the EVOX2 box, see the implement-ai skill)
+BRAIN_API_KEY=… yarn summarize                  # the default slice (most-debated)
+BRAIN_API_KEY=… yarn summarize "2023/0079(COD)" # specific procedures
+BRAIN_API_KEY=… yarn summarize --top 10         # the N most-debated procedures
 #                                  --force          # re-summarize existing
 ```
 

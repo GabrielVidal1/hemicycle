@@ -86,7 +86,7 @@ metrics.
   drawer scrolling to and highlighting a cited intervention) all render and
   cite correctly, including a French-language intervention rendered
   correctly in the (English-language) explainer's transcript view.
-- [ ] Run `LMSTUDIO_API_KEY=… yarn summarize --top 20` in
+- [ ] Run `BRAIN_API_KEY=… yarn summarize --top 20` in
   `data/french-assemblee-nationale-debats` (wake EVOX2 via the `evox2`
   skill first) to grow FR coverage from 5 to ~20+ laws.
 - [ ] Debug why 4/5 committed FR summaries have a pour/contre argument
@@ -132,7 +132,8 @@ metrics.
   commit and `git push origin main` directly, don't use the Gitea
   `commit-project` flow. See `CLAUDE.md`.
 - Running `yarn summarize` needs the EVOX2 box awake (`evox2` skill) and a
-  non-reasoning model (`gemma-4-26b-a4b-it` — reasoning models like
+  non-reasoning model (the brain's `llm`, Qwen3-VL 8B Instruct, re-verified
+  2026-12-18 on DLR5L16N49364: valid JSON, 4+4 arguments — reasoning models like
   `qwen3.6-*` never emit valid JSON here). Don't switch the default model
   without re-verifying JSON output.
 - `apps/eu` fetches its EP votes dataset as static JSON from `public/data`

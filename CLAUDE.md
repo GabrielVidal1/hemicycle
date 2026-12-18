@@ -54,8 +54,8 @@ data/
   french-assemblee-nationale-debats/ @hemicycle/french-assemblee-nationale-debats — AN debate transcripts
                                      (comptes rendus, Sycéron XML, leg 16–17) parsed + segmented per text +
                                      linked to votes dossiers (`yarn fetch`), then summarized into per-law
-                                     explainers by a LOCAL LLM (`LMSTUDIO_API_KEY=… yarn summarize`). Use a
-                                     NON-reasoning model (default gemma-4-26b-a4b-it) — qwen3.6 reasons and
+                                     explainers by a LOCAL LLM (`BRAIN_API_KEY=… yarn summarize`). Use a
+                                     NON-reasoning model (default: the brain's `llm`, Qwen3-VL 8B Instruct) — qwen3.6 reasons and
                                      never emits JSON. Summaries (public/summaries) are committed; transcripts
                                      cache to .cache (gitignored). See its README.
   european-parliament-debates/       @hemicycle/european-parliament-debates — EP plenary debate verbatim
@@ -65,7 +65,7 @@ data/
                                      -debats package above; same two-tier (bundled indexes + fetched
                                      per-item) shape. `yarn fetch` is throttled + resumable (the portal
                                      rate-limits ~100 req/15min and only publishes FINAL XML with a long
-                                     lag, so coverage trails ~1yr); `LMSTUDIO_API_KEY=… yarn summarize`.
+                                     lag, so coverage trails ~1yr); `BRAIN_API_KEY=… yarn summarize`.
                                      See its README.
 ```
 

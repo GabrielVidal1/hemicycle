@@ -1,6 +1,6 @@
 /**
  * Summarize linked Assemblée nationale debates into plain-language law
- * explainers using a local open-weight LLM (LM Studio on the EVOX2 box,
+ * explainers using a local open-weight LLM (the brain's `llm` on the EVOX2 box,
  * OpenAI-compatible API). Two stages:
  *
  *   1. per debate BLOCK (one text, one sitting): map-reduce the interventions
@@ -16,9 +16,9 @@
  *   - data/summaries-index.json            picker index (merged, not clobbered)
  *
  * Usage:
- *   LMSTUDIO_API_KEY=… yarn summarize                 # the default slice
- *   LMSTUDIO_API_KEY=… yarn summarize DLR5L17N52977   # specific dossiers
- *   LMSTUDIO_API_KEY=… yarn summarize --top 10        # N most recent w/ debate
+ *   BRAIN_API_KEY=… yarn summarize                 # the default slice
+ *   BRAIN_API_KEY=… yarn summarize DLR5L17N52977   # specific dossiers
+ *   BRAIN_API_KEY=… yarn summarize --top 10        # N most recent w/ debate
  *   …                                     --force     # re-summarize existing
  */
 import OpenAI from "openai";
@@ -37,16 +37,17 @@ const VOTES_INDEX = resolve(
   "../french-assemblee-nationale-votes/data/scrutins-index.json",
 );
 
-const BASE_URL = process.env.LM_BASE_URL ?? "http://fedora:1234/v1";
+const BASE_URL = process.env.LM_BASE_URL ?? "http://fedora:8010/v1";
 const API_KEY =
-  process.env.LMSTUDIO_API_KEY ?? process.env.LM_API_KEY ?? "lm-studio";
+  process.env.BRAIN_API_KEY ?? process.env.LM_API_KEY ?? "";
 // A non-reasoning, multilingual instruction model: it returns JSON directly
 // (the qwen3.6 *reasoning* models burn the token budget on a <think>/preamble
 // before any JSON, which stalls a batch). Override with LM_MODEL.
-const MODEL = process.env.LM_MODEL ?? "gemma-4-26b-a4b-it";
-// The model is loaded with a very large context, so summarize a whole block in
-// one call; only truly massive blocks split into map-reduce chunks.
-const CHUNK_CHARS = 120_000;
+const MODEL = process.env.LM_MODEL ?? "llm"; // the brain's Qwen3-VL 8B Instruct
+// The brain's `llm` runs with a 32k-token context: 70k chars of transcript
+// (~20k tokens) leave room for the prompt and the answer. LM_CHUNK_CHARS
+// raises it for a model with a bigger window.
+const CHUNK_CHARS = Number(process.env.LM_CHUNK_CHARS ?? 70_000);
 
 /** Default vertical slice: a spread of recent laws of varying size. */
 const SLICE = [
