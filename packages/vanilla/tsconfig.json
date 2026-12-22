@@ -9,16 +9,16 @@
   ],
   "compilerOptions": {
     "outDir": "dist",
-    "baseUrl": "src",
     "paths": {
+      "*": ["./src/*"],
       "@hemicycle/helpers": [
-        "../../helpers/src/index.ts"
+        "../helpers/src/index.ts"
       ],
       "@hemicycle/rendering": [
-        "../../rendering/src/index.ts"
+        "../rendering/src/index.ts"
       ],
       "@hemicycle/core": [
-        "../../core/src/index.ts"
+        "../core/src/index.ts"
       ]
     }
   },

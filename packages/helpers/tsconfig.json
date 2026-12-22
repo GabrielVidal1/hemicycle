@@ -7,7 +7,10 @@
     "node_modules"
   ],
   "compilerOptions": {
-    "baseUrl": "src",
+    "types": ["node"],
+    "paths": {
+      "*": ["./src/*"]
+    },
     "outDir": "dist",
     "declaration": true,
     "declarationMap": true,
