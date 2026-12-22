@@ -9,20 +9,20 @@
   ],
   "compilerOptions": {
     "outDir": "dist",
-    "baseUrl": "src",
     "jsx": "react-jsx",
     "paths": {
+      "*": ["./src/*"],
       "@hemicycle/helpers": [
-        "../../helpers/src/index.ts"
+        "../helpers/src/index.ts"
       ],
       "@hemicycle/rendering": [
-        "../../rendering/src/index.ts"
+        "../rendering/src/index.ts"
       ],
       "@hemicycle/vanilla": [
-        "../../vanilla/src/index.ts"
+        "../vanilla/src/index.ts"
       ],
       "@hemicycle/core": [
-        "../../core/src/index.ts"
+        "../core/src/index.ts"
       ],
     }
   },
